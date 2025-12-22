@@ -16,8 +16,8 @@ class Settings(BaseSettings):
     CLOUD_API_SECRET: str
 
     IMAGE_GENERATION_TOOL: Literal["gemini", "imagen"] = "imagen"
-    GEMINI_MODEL: str = "gemini/gemini-2.5-flash"
-    GEMINI_IMAGE_MODEL: str = "gemini-2.5-flash-image"
+    GEMINI_MODEL: str = "gemini/gemini-3-pro-preview"
+    GEMINI_IMAGE_MODEL: str = "gemini-3-pro-image-preview"
     IMAGEN_MODEL: str = "imagen-4.0-generate-001"
     DEFAULT_TEMPERATURE: float = 0.8
     DEBUG: bool = False
