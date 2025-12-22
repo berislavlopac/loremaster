@@ -8,27 +8,29 @@ from loremaster.config import settings
 def main():
     st.title("Loremaster: A Character Generator")
 
-    with st.form("inputs_form"):
-        concept = st.text_area(
-            label="Character Concept",
-            placeholder=(
-                "Enter a description of your character concept, for example:"
-                " Fantasy warrior with a sword, getting ready to defend from an attack."
-            ),
-        )
-        text_style = st.text_input(
-            label="Textual style for the literary description",
-            value=settings.DEFAULT_TEXT_STYLE,
-        )
-        paragraphs = st.number_input(
-            label="Number of paragraphs in the literary description",
-            value=settings.DEFAULT_PARAGRAPHS,
-        )
-        visual_style = st.text_input(
-            label="Visual style for the generated image",
-            value=settings.DEFAULT_VISUAL_STYLE,
-        )
-        submit_form = st.form_submit_button("Generate Character")
+    with st.sidebar:
+
+        with st.form("inputs_form"):
+            concept = st.text_area(
+                label="Character Concept",
+                placeholder=(
+                    "Enter a description of your character concept, for example:"
+                    " Fantasy warrior with a sword, getting ready to defend from an attack."
+                ),
+            )
+            text_style = st.text_input(
+                label="Textual style for the literary description",
+                value=settings.DEFAULT_TEXT_STYLE,
+            )
+            paragraphs = st.number_input(
+                label="Number of paragraphs in the literary description",
+                value=settings.DEFAULT_PARAGRAPHS,
+            )
+            visual_style = st.text_input(
+                label="Visual style for the generated image",
+                value=settings.DEFAULT_VISUAL_STYLE,
+            )
+            submit_form = st.form_submit_button("Generate Character")
 
     if submit_form and concept:
         inputs = {

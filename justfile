@@ -24,9 +24,9 @@ type:
 
 # Run security checks.
 safety:
-    uvx vulture --min-confidence 100 files_router/
-    uvx radon mi --show --multi --min B files_router/
-    uvx complexipy --details low files_router/
+    uvx vulture --min-confidence 100 loremaster/
+    uvx radon mi --show --multi --min B loremaster/
+    uvx complexipy --details low loremaster/
 
 # Run all checks.
 check: lint safety type
@@ -45,14 +45,6 @@ docs:
 reqs:
     uv export --no-default-groups
 
-# Run the development server locally.
-serve:
-    uv run uvicorn email_ingestion.api:app --host 0.0.0.0 --port 8000 --reload --log-level debug
-
-# Build the development container.
-build:
-    docker build --target dev -t files-router-dev .
-
-# Build the production container.
-build-prod:
-    docker build --target prod -t files-router .
+# Run the local server.
+run:
+    uv run streamlit run streamlit_app.py
