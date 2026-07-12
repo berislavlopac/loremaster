@@ -3,7 +3,7 @@ name = "loremaster"
 version = "0.1.0"
 description = "A small agentic AI workflow for depicting fictional characters."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "cloudinary>=1.44.1",
     "crewai>=1.4.1",

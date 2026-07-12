@@ -26,7 +26,7 @@ type:
 safety:
     uvx vulture --min-confidence 100 loremaster/
     uvx radon mi --show --multi --min B loremaster/
-    uvx complexipy --details low loremaster/
+    uvx complexipy --quiet loremaster/
 
 # Run all checks.
 check: lint safety type

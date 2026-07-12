@@ -1,3 +1,5 @@
+from typing import cast
+
 from st_copy_to_clipboard import st_copy_to_clipboard
 import streamlit as st
 
@@ -9,7 +11,6 @@ def main():
     st.title("Loremaster: A Character Generator")
 
     with st.sidebar:
-
         with st.form("inputs_form"):
             concept = st.text_area(
                 label="Character Concept",
@@ -43,7 +44,7 @@ def main():
         flow = scriptorium.LoreMasterFlow()
 
         with st.spinner("⌛ Generating new character..."):
-            flow_output: scriptorium.FlowOutputs = flow.kickoff(inputs=inputs)
+            flow_output = cast(scriptorium.FlowOutputs, flow.kickoff(inputs=inputs))
 
         st.header("Description")
         st.markdown(flow_output.description)

@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, cast
 
 import typer
 
@@ -60,7 +60,7 @@ def main(
     if plot:
         flow.plot()
     else:
-        flow_output = flow.kickoff(inputs=inputs)
+        flow_output = cast(scriptorium.FlowOutputs, flow.kickoff(inputs=inputs))
 
         print("### Description ###")
         print(flow_output.description)

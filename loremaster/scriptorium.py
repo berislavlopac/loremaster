@@ -1,6 +1,6 @@
 from crewai import LLM, Agent, Flow
 from crewai.flow.flow import and_, listen, start
-from pydantic import AnyUrl, BaseModel
+from pydantic import BaseModel
 
 from loremaster import tools
 from loremaster.config import settings
@@ -16,8 +16,9 @@ for name, conf in settings.agents.items():
         verbose=settings.DEBUG,
         allow_delegation=False,
         llm=LLM(
-            model=settings.GEMINI_MODEL,
-            api_key=settings.GEMINI_API_KEY,
+            model=settings.LLM_MODEL,
+            api_key=settings.llm_api_key,
+            base_url=settings.LLM_API_BASE,
             temperature=temperature,
         ),
         max_retry_limit=settings.MAX_RETRIES,
@@ -81,7 +82,7 @@ class LoreMasterFlow(Flow):
         """Generate image based on the generated prompt."""
         print("--- Illuminating...")
         image_generator = tools.image_generation[settings.IMAGE_GENERATION_TOOL]
-        image_tool = image_generator()
+        image_tool = image_generator()  # type: ignore[call-arg]
         result = image_tool._run(self.state["image_prompt"])
         self.state["image_url"] = str(result)
 
