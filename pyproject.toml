@@ -1,46 +1,45 @@
 [project]
 name = "loremaster"
 version = "0.1.0"
-description = "A small agentic AI workflow for depicting fictional characters."
+description = "A virtual gamemaster for solo tabletop roleplaying, starting with The One Ring's Strider Mode."
 readme = "README.md"
-requires-python = ">=3.12,<3.14"
-dependencies = [
-    "cloudinary>=1.44.1",
-    "crewai>=1.4.1",
-    "crewai-tools>=1.4.1",
-    "google-genai>=1.50.1",
-    "litellm>=1.80.10",
-    "pydantic>=2.12.4",
-    "pydantic-settings>=2.12.0",
-    "pyyaml>=6.0.3",
-    "st-copy-to-clipboard>=0.1.6",
-    "streamlit>=1.51.0",
-    "typer>=0.20.0",
-]
+requires-python = ">=3.14"
+dependencies = []
 
 [dependency-groups]
 dev = [
-    "deptry>=0.24.0",
-    "mypy>=1.18.2",
-    "pip>=25.3",
-    "ruff>=0.14.5",
+    "deptry>=0.25.1",
+    "mypy>=2.3.1",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "pytest-spec>=6.1.0",
+    "ruff>=0.16.9",
 ]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.hatch.build]
-packages = ["loremaster"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/loremaster"]
 
 [tool.uv]
-package = false
 default-groups = ["dev"]
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/loremaster"]
+
 [tool.mypy]
-files = ["."]
-ignore_missing_imports = true
+files = ["src", "tests"]
 check_untyped_defs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
 
 [tool.ruff]
 line-length = 88
@@ -70,12 +69,6 @@ select = [  # see https://docs.astral.sh/ruff/rules/
     "S",        # various insecure code, with bandit
     "ERA",      # eradicate: commented-out code
 ]
-ignore = [
-    "ERA001",   # allow commented our code, for now
-]
-external = [
-    "F841",     # vulture uses this code for ignoring unused names
-]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = [
@@ -85,29 +78,11 @@ external = [
 "tests/*" = [
     "PLR0913",  # unlimited function arguments
     "S101",     # allow asserts
-    "S105",     # allow harcoded passwords
     "N802",     # allow variable case in test names
     "PLR2004",  # allow magic values in comparisons
-    "S311"      # allow random generator
+    "S311",     # allow random generator
 ]
 
 [tool.ruff.lint.isort]
 # see https://docs.astral.sh/ruff/settings/#lintisort
-#known-first-party = ["files_router"]
 force-sort-within-sections = true
-
-[tool.ruff.format]
-# see https://docs.astral.sh/ruff/settings/#format
-
-# Enable auto-formatting of code examples in docstrings. Markdown,
-# reStructuredText code/literal blocks and doctests are all supported.
-#
-# This is currently disabled by default, but it is planned for this
-# to be opt-out in the future.
-docstring-code-format = false
-
-[tool.deptry.per_rule_ignores]
-DEP002 = [
-    "google-genai",
-    "crewai-tools",
-]

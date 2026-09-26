@@ -4,9 +4,13 @@ dotenv-filename := ".env"
 help:
     @just --list --unsorted
 
+# Install or update dependencies.
+sync:
+    uv sync --all-groups
+
 # Run unit tests.
-test:
-    uv run pytest tests/unit/ --spec
+test *args:
+    uv run pytest tests/unit/ --spec {{args}}
 
 # Run unit tests with coverage report.
 test-cov:
@@ -14,19 +18,19 @@ test-cov:
 
 # Run linting and formating checks.
 lint:
-    uv run deptry .
+    uv run deptry src
     uv run ruff format --check .
     uv run ruff check .
 
 # Run static typing analysis.
 type:
-    uv run mypy --install-types --non-interactive
+    uv run mypy
 
-# Run security checks.
+# Run code quality checks.
 safety:
-    uvx vulture --min-confidence 100 loremaster/
-    uvx radon mi --show --multi --min B loremaster/
-    uvx complexipy --quiet loremaster/
+    uvx vulture --min-confidence 100 src/
+    uvx radon mi --show --multi --min B src/
+    uvx complexipy --quiet src/
 
 # Run all checks.
 check: lint safety type
@@ -36,15 +40,3 @@ check: lint safety type
 reformat:
     uv run ruff format .
     uv run ruff check --select I --fix .
-
-# Serve documentation website for development purposes
-docs:
-    uv run mkdocs serve
-
-# Extract current production requirements. Save to a file by appending `> requirements.txt`.
-reqs:
-    uv export --no-default-groups
-
-# Run the local server.
-run:
-    uv run streamlit run streamlit_app.py
