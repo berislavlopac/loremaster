@@ -11,3 +11,4 @@ order retraces how the harness was built.
 
 | # | Concept | Introduced |
 |---|---|---|
+| 1 | [Chat models and the `ChatModel` port](0001-chat-models.md): stateless calls, adapters and wrappers, prompt caching | M0 step 2 |

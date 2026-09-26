@@ -38,3 +38,4 @@ before the question is asked.
 | 0002 | [Layered architecture, with the graph as the application layer](0002-layered-architecture.md) | Accepted |
 | 0003 | [Model access through our own port](0003-model-access-through-our-own-port.md) | Accepted |
 | 0004 | [Log model calls in full](0004-log-model-calls-in-full.md) | Accepted |
+| 0005 | [Async throughout](0005-async-throughout.md) | Accepted |

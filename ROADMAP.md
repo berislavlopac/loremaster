@@ -22,8 +22,9 @@ Mermaid diagrams of what the step built (the graph above all), and a note in
 `docs/concepts/` for each concept it introduced.
 
 1. **Scaffolding**: layered package, tooling, agent instructions, first decisions,
-   documentation skeleton with the layer diagram.
-2. **The `ChatModel` port** and its first adapter, with the logging adapter around it.
+   documentation skeleton with the layer diagram. *Done.*
+2. **The `ChatModel` port**, the Anthropic adapter, and the logging wrapper around it.
+   *Done.*
 3. **The narrator graph**: state, the narrator and player nodes, `interrupt()`, run
    in memory.
 4. **Save and resume**: the SQLite checkpointer, one saved thread per campaign.
@@ -36,7 +37,8 @@ Compose. The logging adapter covers what M0 needs until then.
 
 | Question | Notes |
 |---|---|
-| First model adapter | Anthropic API, or OpenAI-compatible against the local Ollama server. Needed at M0 step 2. |
+| OpenAI-compatible adapter | For the local Ollama server, OpenRouter and Gemini. When to add it. |
+| Refusal retries | A `ChatModelRetryWrapper`, once the model-call log shows how often refusals happen. |
 | Graph state and domain state | Where domain state lives, and how the checkpointer relates to repositories. To be decided at M1, when domain state first exists. |
 | Model per role | Narrator, planner and summariser may differ; all set by configuration. |
 | Writing style | Narrator voice, length and tone. |
@@ -52,3 +54,5 @@ Compose. The logging adapter covers what M0 needs until then.
 | Architecture | DDD layers, the graph as the application layer: [0002](docs/decisions/0002-layered-architecture.md) |
 | Model access | Our own port, API keys only: [0003](docs/decisions/0003-model-access-through-our-own-port.md) |
 | Tracing for M0 | Full model-call logging; Langfuse after M0: [0004](docs/decisions/0004-log-model-calls-in-full.md) |
+| Sync or async | Async throughout: [0005](docs/decisions/0005-async-throughout.md) |
+| First model adapter | The Anthropic API, with `claude-sonnet-5` as the default narrator |
