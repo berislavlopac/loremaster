@@ -4,13 +4,17 @@ version = "0.1.0"
 description = "A virtual gamemaster for solo tabletop roleplaying, starting with The One Ring's Strider Mode."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "anthropic>=1.8.0",
+    "pydantic>=2.13.5",
+]
 
 [dependency-groups]
 dev = [
     "deptry>=0.25.1",
     "mypy>=2.3.1",
     "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
     "pytest-cov>=7.1.0",
     "pytest-spec>=6.1.0",
     "ruff>=0.16.9",
@@ -28,6 +32,7 @@ default-groups = ["dev"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
 
 [tool.coverage.run]
 source = ["src/loremaster"]
@@ -68,6 +73,9 @@ select = [  # see https://docs.astral.sh/ruff/rules/
     "RUF",      # various Ruff-specific linting rules
     "S",        # various insecure code, with bandit
     "ERA",      # eradicate: commented-out code
+]
+ignore = [
+    "TRY003",   # messages belong at the raise site, not one exception class each
 ]
 
 [tool.ruff.lint.per-file-ignores]
