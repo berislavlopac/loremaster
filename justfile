@@ -35,6 +35,10 @@ safety:
 # Run all checks.
 check: lint safety type
 
+# Send one line to the narrator's model and print its reply.
+try-model *line:
+    uv run python scripts/try_model.py {{quote(line)}}
+
 # Reformat the code using isort and ruff.
 [confirm]
 reformat:

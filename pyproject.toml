@@ -39,7 +39,7 @@ asyncio_mode = "auto"
 source = ["src/loremaster"]
 
 [tool.mypy]
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 check_untyped_defs = true
 disallow_untyped_defs = true
 
