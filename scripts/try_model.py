@@ -10,7 +10,7 @@ import asyncio
 import sys
 
 from loremaster.application.chat import ChatModelError, Message, Role
-from loremaster.wiring.config import Settings
+from loremaster.wiring.config import ConfigurationError, Settings
 from loremaster.wiring.factories import build_narrator_model
 
 SYSTEM = "You are the narrator of a solo game set in Middle-earth."
@@ -24,12 +24,15 @@ async def main(line: str) -> int:
         line: What the player says.
 
     Returns:
-        The process exit status: 0 on a reply, 1 when the call failed.
+        The process exit status: 0 on a reply, 1 when there was none.
     """
     settings = Settings()
-    model = build_narrator_model(settings)
     try:
+        model = build_narrator_model(settings)
         reply = await model.complete(SYSTEM, [Message(role=Role.USER, text=line)])
+    except ConfigurationError as error:
+        print(f"Not configured: {error}", file=sys.stderr)
+        return 1
     except ChatModelError as error:
         print(f"The call failed: {error}", file=sys.stderr)
         return 1

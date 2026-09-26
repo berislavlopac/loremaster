@@ -7,7 +7,12 @@ import anthropic
 from loremaster.application.chat import ChatModel
 from loremaster.infrastructure.models.anthropic_api import AnthropicChatModel
 from loremaster.infrastructure.models.wrappers import ChatModelLoggingWrapper
-from loremaster.wiring.config import ModelChoice, Provider, Settings
+from loremaster.wiring.config import (
+    ConfigurationError,
+    ModelChoice,
+    Provider,
+    Settings,
+)
 
 
 def build_narrator_model(settings: Settings) -> ChatModel:
@@ -26,11 +31,21 @@ def build_narrator_model(settings: Settings) -> ChatModel:
 
 
 def _build_chat_model(choice: ModelChoice, settings: Settings) -> ChatModel:
+    """Build the adapter for the chosen provider.
+
+    Raises:
+        ConfigurationError: When the provider's credentials are missing. Checked here
+            so that the game stops before it starts, rather than at the first call.
+    """
     match choice.provider:
         case Provider.ANTHROPIC:
-            api_key = settings.anthropic_api_key
+            if settings.anthropic_api_key is None:
+                raise ConfigurationError(
+                    "No Anthropic API key: set LOREMASTER_ANTHROPIC_API_KEY"
+                    " or ANTHROPIC_API_KEY, in the environment or in .env."
+                )
             client = anthropic.AsyncAnthropic(
-                api_key=api_key.get_secret_value() if api_key else None
+                api_key=settings.anthropic_api_key.get_secret_value()
             )
             return AnthropicChatModel(client, choice.name)
         case unreachable:

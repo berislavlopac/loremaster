@@ -12,7 +12,7 @@ it to `.env` and fill in what you need.
 
 | Variable | Default | What it sets |
 |---|---|---|
-| `LOREMASTER_ANTHROPIC_API_KEY` | none | Your Anthropic API key. When unset, the standard `ANTHROPIC_API_KEY` variable is used instead. |
+| `LOREMASTER_ANTHROPIC_API_KEY` | none | Your Anthropic API key, required for Anthropic models. When unset, the standard `ANTHROPIC_API_KEY` variable is used instead; with neither, LoreMaster stops at startup and says so. |
 | `LOREMASTER_NARRATOR_MODEL` | `anthropic:claude-sonnet-5` | The model that narrates, as `<provider>:<model>` |
 | `LOREMASTER_MODEL_CALL_LOGGING_ENABLED` | `true` | Whether every call to a model is recorded in full |
 | `LOREMASTER_MODEL_CALL_LOG_PATH` | `logs/model-calls.jsonl` | Where those records are written |
