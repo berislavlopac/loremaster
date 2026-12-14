@@ -39,3 +39,5 @@ before the question is asked.
 | 0003 | [Model access through our own port](0003-model-access-through-our-own-port.md) | Accepted |
 | 0004 | [Log model calls in full](0004-log-model-calls-in-full.md) | Accepted |
 | 0005 | [Async throughout](0005-async-throughout.md) | Accepted |
+| 0006 | [Our own records for the world and its characters](0006-own-records-for-the-world-and-its-characters.md) | Accepted |
+| 0007 | [A tree of locales, with routes for travel](0007-a-tree-of-locales-with-routes-for-travel.md) | Accepted |

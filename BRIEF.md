@@ -137,9 +137,10 @@ Hidden information must never leak into narration. Keep GM-only content clearly 
 | M0 | Skeleton: CLI loop, narrator node only, SQLite checkpointer (save/resume), tracing on | `StateGraph`, chat model init, checkpointing, `interrupt()`, tracing |
 | M1 | Character sheet and `roll_test()` for one test type | Tools, tool-calling loop, deterministic state updates |
 | M2 | Telling Table oracle as a tool | Model interpreting code-rolled results |
-| M3 | Session end: recap plus planner updating threads and arc | Multi-node flow, hidden state, summarisation. **This is the real test of whether it fixes the coherence problem.** |
-| M4 | Journey phase | Phase routing, per-phase tools and prompts, possibly subgraphs |
-| M5+ | TBD (Council, Fellowship phase, LoreMaster integration, UI) | — |
+| M3 | World and characters: setting, locales and characters, kept and revealed in play | Domain state outside the graph, tools that read and write it, loading only the relevant records |
+| M4 | Session end: recap plus planner updating threads and arc | Multi-node flow, hidden state, summarisation. **This is the real test of whether it fixes the coherence problem.** |
+| M5 | Journey phase | Phase routing, per-phase tools and prompts, possibly subgraphs |
+| M6+ | TBD (Council, Fellowship phase, LoreMaster integration, UI) | — |
 
 Start with M0. Before writing code, propose the project layout and the M0 design, and explain the LangGraph concepts involved.
 
